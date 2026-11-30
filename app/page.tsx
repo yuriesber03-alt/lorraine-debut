@@ -17,6 +17,7 @@ import Wish from "@/components/Wish";
 import Rsvp from "@/components/Rsvp";
 import SaveTheDate from "@/components/SaveTheDate";
 import MusicToggle from "@/components/MusicToggle";
+import ImageZoom from "@/components/ImageZoom";
 import { invitation } from "@/config/invitation";
 import { getPhotos } from "@/lib/photos";
 import { getArt } from "@/lib/art";
@@ -54,6 +55,7 @@ export default function Page() {
         </main>
         <footer className="footer">{invitation.footer}</footer>
         <MusicToggle />
+<ImageZoom />
       </FxProvider>
       </div>
       </ArtProvider>
