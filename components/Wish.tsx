@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Panel from "./Panel";
 import { Rose } from "./Art";
-import Letters from "./Letters";
 import { useAudio } from "./AudioProvider";
 import { useFx } from "./FxLayer";
 import { invitation } from "@/config/invitation";
@@ -23,6 +22,8 @@ const TIERS = [
   { rx: 110, cy: 196, h: 70 },
   { rx: 76, cy: 140, h: 58 },
 ].map((t) => ({ ...t, ry: Math.round(t.rx * 0.16) }));
+
+const STEPS = ["Light", "Wish", "Blow"];
 
 /** pearls along the front half of a tier's top rim */
 const pearls = (t: (typeof TIERS)[number]) => {
@@ -107,15 +108,31 @@ export default function Wish() {
     else if (stage === "lit") blow();
   };
 
-  const text = stage === "idle" ? invitation.wish.idle : stage === "blown" ? invitation.wish.blown : invitation.wish.lit;
+  const hint =
+    stage === "idle"
+      ? invitation.wish.idle
+      : stage === "lighting"
+        ? `Lighting your ${N} candles...`
+        : stage === "lit"
+          ? invitation.wish.lit
+          : invitation.wish.blown;
+
+  /** 0 = light, 1 = wish, 3 = everything done */
+  const current = stage === "lit" ? 1 : stage === "blown" ? 3 : 0;
 
   return (
     <Panel id="wish" tone="noir" clusters={["tl", "tr"]} butterflies={2} chandelier>
       <div className="wish">
-        <p className="eyebrow">before you go</p>
-        <h2 className="script-title">
-          <Letters text="Make a Wish" />
-        </h2>
+        <h2 className="script-title wish__title">Make a Wish</h2>
+
+        <div className="wish__steps" aria-hidden="true">
+          {STEPS.map((s, k) => (
+            <span key={s} className={k < current ? "is-done" : k === current ? "is-now" : ""}>
+              <b>{k < current ? "\u2713" : k + 1}</b>
+              <em>{s}</em>
+            </span>
+          ))}
+        </div>
 
         <button className={`cake cake--${stage}`} onClick={onCake} aria-label={stage === "lit" ? "Blow out the candles" : "Light the candles"}>
           <svg ref={cake} viewBox="0 0 400 430" role="img" aria-label={`A cake with ${N} candles`}>
@@ -221,19 +238,22 @@ export default function Wish() {
           </svg>
         </button>
 
-        <p key={stage} className="wish__text eyebrow">
-          {text}
+        <p key={stage} className="wish__hint" aria-live="polite">
+          {hint}
         </p>
 
         <div className="btn-row">
-          {(stage === "idle" || stage === "blown") && (
-            <button className="btn" onClick={light}>
-              {stage === "blown" ? "Light them again" : "Light the candles"}
+          {stage === "lighting" ? (
+            <button className="btn wish__cta" disabled>
+              Lighting...
             </button>
-          )}
-          {stage === "lit" && (
-            <button className="btn btn--solid" onClick={blow}>
+          ) : stage === "lit" ? (
+            <button className="btn btn--solid wish__cta" onClick={blow}>
               Blow them out
+            </button>
+          ) : (
+            <button className="btn wish__cta" onClick={light}>
+              {stage === "blown" ? "Light them again" : "Light the candles"}
             </button>
           )}
         </div>

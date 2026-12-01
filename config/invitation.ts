@@ -8,6 +8,10 @@ export type EighteenGroup = {
   title: string;
   subtitle?: string;
   people: Person[];
+  /** Split a long list across several frames, this many names per frame. */
+  perFrame?: number;
+  /** Show each person's role under their name (used for Treasures' virtues). */
+  roleBelow?: boolean;
 };
 export type Swatch = { name: string; hex: string };
 export type ProgramItem = { time: string; title: string; note?: string };
@@ -130,34 +134,88 @@ export const invitation: InvitationConfig = {
         { name: "Guest One" },
         { name: "Guest Two" },
         { name: "Guest Three", role: "Mother" },
-      ],
+      ], // TODO: send the 18 Candles names
     },
     {
       title: "Treasures",
       subtitle: "Gifts",
-      people: [{ name: "Guest One" }, { name: "Guest Two" }],
+      perFrame: 6,
+      roleBelow: true, // role = the virtue, shown under each name
+      people: [
+        { name: "Jhilian Carla Sibug", role: "Love" },
+        { name: "Kristine Esber", role: "Beauty" },
+        { name: "Kaycee Duaqui", role: "Humility" },
+        { name: "Crystal Mae Carreon", role: "Friendship" },
+        { name: "Kathleen Lopez", role: "Courage" },
+        { name: "Mara Castro", role: "Hope" },
+        { name: "Lailanie Dalit", role: "Respect" },
+        { name: "Jenny Santiago", role: "Wisdom" },
+        { name: "Joann Lee Jose", role: "Success" },
+        { name: "Azcelle Espinosa", role: "Education" },
+        { name: "Sofia Terible", role: "Confidence" },
+        { name: "Faith Dela Cruz", role: "Faith" },
+        { name: "Lulubhele Pangilinan", role: "Perseverance" },
+        { name: "Georgina Mercado", role: "Gratitude" },
+        { name: "Alysa Japon", role: "Happiness" },
+        { name: "Jelly Cayetano", role: "Independence" },
+        { name: "Janan Arceo", role: "Kindness" },
+        { name: "Kelsey Pimentel", role: "Patience" },
+      ],
     },
     {
       title: "Roses",
       subtitle: "Dances",
+      perFrame: 9,
       people: [
-        { name: "Guest One" },
-        { name: "Guest Two", role: "Grandfather" },
-        { name: "Guest Three", role: "Father" },
+        { name: "Marc Yuri Esber" },
+        { name: "John Michael Sibug" },
+        { name: "Echo Angelo Miranda" },
+        { name: "Sean Labong" },
+        { name: "Giro Canlas" },
+        { name: "Donewell BJ Chan" },
+        { name: "Jhian Cayabyab" },
+        { name: "Danny Vargas, Jr." },
+        { name: "Justin Dave Cayanan" },
+        { name: "Arvy Napo" },
+        { name: "John Benedict Balingit" },
+        { name: "Jan Cris Angelo Cabusao" },
+        { name: "Malcom Chase Tragico" },
+        { name: "Nickson Cayabyab" },
+        { name: "Zach Dungca" },
+        { name: "Jade Ondivilla" },
+        { name: "To be announced" }, // TODO: Rose #17 name
+        { name: "Mr. Fernando Sibug" },
       ],
     },
     {
       title: "Blue Bills",
       subtitle: "Blessings",
+      perFrame: 9,
       people: [
-        { name: "Guest One" },
-        { name: "Guest Two", role: "Grandmother" },
+        { name: "Marjorie Duaqui" },
+        { name: "Marvin Sibug" },
+        { name: "Susan Sison" },
+        { name: "Elvira Esber" },
+        { name: "Michael Anthony Esber" },
+        { name: "Maricris Esber" },
+        { name: "Jennie Chan" },
+        { name: "Geraldine Maglalang" },
+        { name: "Ma. Alondra Vargas" },
+        { name: "Pauline Navarro" },
+        { name: "Flordeliza Carreon" },
+        { name: "Loreli Vargas" },
+        { name: "Helen Grace Daet" },
+        { name: "Joy Tugade" },
+        { name: "Juliet Villanueva" },
+        { name: "Goldie Jane David" },
+        { name: "Claudia Toledo" },
+        { name: "Engr. Rolando Manuel" },
       ],
     },
     {
       title: "Cheers",
       subtitle: "Toasts",
-      people: [{ name: "Guest One" }, { name: "Guest Two" }],
+      people: [{ name: "Guest One" }, { name: "Guest Two" }], // TODO: send the 18 Cheers names
     },
   ],
 
