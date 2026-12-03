@@ -37,6 +37,7 @@ export type InvitationConfig = {
   dressCode: { guests: string; roses: string; girls: string };
   palette: Swatch[];
   gifts: string;
+  giftIdeas: string[];
   eighteens: EighteenGroup[];
   wish: { idle: string; lit: string; blown: string };
   rsvp: { deadline: string; url: string };
@@ -64,8 +65,8 @@ export const invitation: InvitationConfig = {
 
   venue: {
     name: "Manuel's Restaurant",
-    address: "Full address here", // TODO
-    mapsQuery: "Manuel's Restaurant", // TODO: add the city so the pin lands on the right branch
+    address: "Poblacion, Tarlac City",
+    mapsQuery: "Manuel's Restaurant, Poblacion, Tarlac City",
   },
 
   message: {
@@ -124,7 +125,8 @@ export const invitation: InvitationConfig = {
   ],
 
   gifts:
-    "Your presence is the greatest gift. But if you wish to give something, a little note of what Stacey would appreciate goes here.", // TODO
+    "Your presence is the greatest gift. If you wish to give something, here are a few thoughts:",
+  giftIdeas: ["Bag, Faith Inspired Gifts", "Dress, Story Books", "Shoes, Jewelries", "Beauty and Glow Collection"],
 
   eighteens: [
     {
@@ -140,26 +142,25 @@ export const invitation: InvitationConfig = {
       title: "Treasures",
       subtitle: "Gifts",
       perFrame: 6,
-      roleBelow: true, // role = the virtue, shown under each name
       people: [
-        { name: "Jhilian Carla Sibug", role: "Love" },
-        { name: "Kristine Esber", role: "Beauty" },
-        { name: "Kaycee Duaqui", role: "Humility" },
-        { name: "Crystal Mae Carreon", role: "Friendship" },
-        { name: "Kathleen Lopez", role: "Courage" },
-        { name: "Mara Castro", role: "Hope" },
-        { name: "Lailanie Dalit", role: "Respect" },
-        { name: "Jenny Santiago", role: "Wisdom" },
-        { name: "Joann Lee Jose", role: "Success" },
-        { name: "Azcelle Espinosa", role: "Education" },
-        { name: "Sofia Terible", role: "Confidence" },
-        { name: "Faith Dela Cruz", role: "Faith" },
-        { name: "Lulubhele Pangilinan", role: "Perseverance" },
-        { name: "Georgina Mercado", role: "Gratitude" },
-        { name: "Alysa Japon", role: "Happiness" },
-        { name: "Jelly Cayetano", role: "Independence" },
-        { name: "Janan Arceo", role: "Kindness" },
-        { name: "Kelsey Pimentel", role: "Patience" },
+        { name: "Jhilian Carla Sibug" },
+        { name: "Kristine Esber" },
+        { name: "Kaycee Duaqui" },
+        { name: "Crystal Mae Carreon" },
+        { name: "Kathleen Lopez" },
+        { name: "Mara Castro" },
+        { name: "Lailanie Dalit" },
+        { name: "Jenny Santiago" },
+        { name: "Joann Lee Jose" },
+        { name: "Azcelle Espinosa" },
+        { name: "Sofia Terible" },
+        { name: "Faith Dela Cruz" },
+        { name: "Lulubhele Pangilinan" },
+        { name: "Georgina Mercado" },
+        { name: "Alysa Japon" },
+        { name: "Jelly Cayetano" },
+        { name: "Janan Arceo" },
+        { name: "Kelsey Pimentel" },
       ],
     },
     {
