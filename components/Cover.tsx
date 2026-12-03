@@ -52,7 +52,7 @@ export default function Cover() {
       const Wc = Math.min(vw * 0.88, 400, vh * 0.495);
       el.style.setProperty("--We", `${We.toFixed(1)}px`);
       el.style.setProperty("--Wc", `${Wc.toFixed(1)}px`);
-      el.style.setProperty("--k", ((We * 0.66) / Wc).toFixed(4));
+      el.style.setProperty("--k", ((We * 0.9) / Wc).toFixed(4));
     };
     size();
     window.addEventListener("resize", size);

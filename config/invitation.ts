@@ -120,7 +120,7 @@ export const invitation: InvitationConfig = {
   palette: [
     { name: "Blush Pink", hex: "#f4c6cf" },
     { name: "Black", hex: "#0a0a0a" },
-    { name: "Gold", hex: "#c9a14a" },
+    { name: "Gold", hex: "#e2b955" },
   ],
 
   gifts:
@@ -171,9 +171,9 @@ export const invitation: InvitationConfig = {
         { name: "John Michael Sibug" },
         { name: "Echo Angelo Miranda" },
         { name: "Sean Labong" },
-        { name: "Giro Canlas" },
+        { name: "Franzis Emiel Canlas" },
+        { name: "Jhian Jeremy Cayanan" },
         { name: "Donewell BJ Chan" },
-        { name: "Jhian Cayabyab" },
         { name: "Danny Vargas, Jr." },
         { name: "Justin Dave Cayanan" },
         { name: "Arvy Napo" },
@@ -181,9 +181,9 @@ export const invitation: InvitationConfig = {
         { name: "Jan Cris Angelo Cabusao" },
         { name: "Malcom Chase Tragico" },
         { name: "Nickson Cayabyab" },
-        { name: "Zach Dungca" },
-        { name: "Jade Ondivilla" },
-        { name: "To be announced" }, // TODO: Rose #17 name
+        { name: "Dexter Domingo" },
+        { name: "DV Big-Asan" },
+        { name: "Kerbee Duaqui" },
         { name: "Mr. Fernando Sibug" },
       ],
     },
@@ -211,11 +211,6 @@ export const invitation: InvitationConfig = {
         { name: "Claudia Toledo" },
         { name: "Engr. Rolando Manuel" },
       ],
-    },
-    {
-      title: "Cheers",
-      subtitle: "Toasts",
-      people: [{ name: "Guest One" }, { name: "Guest Two" }], // TODO: send the 18 Cheers names
     },
   ],
 

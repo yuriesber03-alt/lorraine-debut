@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Panel from "./Panel";
 import Frame from "./Frame";
-import PhotoSlot from "./PhotoSlot";
 import Letters from "./Letters";
 import { useAudio } from "./AudioProvider";
 import { useFx } from "./FxLayer";
@@ -40,7 +39,6 @@ export default function SaveTheDate({ photo }: { photo?: string }) {
     <Panel id="save" tone="velvet" chandelier clusters={["tl", "tr", "bl", "br"]} butterflies={3}>
       <div ref={ref}>
         <Frame>
-          <PhotoSlot src={photo} name="finale" alt={invitation.firstName} shape="oval" optional className="finale__photo" sizes="220px" />
           <p className="eyebrow">Save the</p>
           <h2 className="script-title">
             <Letters text="Date" />

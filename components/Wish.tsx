@@ -203,10 +203,6 @@ export default function Wish() {
               </g>
             ))}
 
-            <text x="200" y="326" textAnchor="middle" className="cake__text">
-              {invitation.firstName}
-            </text>
-
             {/* sugar roses */}
             {[
               { t: 0, deg: 28, size: 44, tone: "blush" as const },
