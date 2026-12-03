@@ -19,7 +19,11 @@ export default function Cover() {
   const guest = useGuest();
   const audio = useAudio();
   const fx = useFx();
-  const scene = useArt()["cover-scene"];
+  const art = useArt();
+  const envArt = art.envelope;
+  const cardArt = art.card;
+  const pc = !!(envArt && cardArt);
+  const coverRef = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
   const sealRef = useRef<HTMLButtonElement>(null);
   const started = useRef(false);
@@ -34,6 +38,25 @@ export default function Cover() {
     const list = timers.current;
     return () => list.forEach((t) => window.clearTimeout(t));
   }, []);
+
+  /* painted envelope + card: size everything from the real viewport (px) so the card can scale smoothly */
+  useEffect(() => {
+    if (!pc) return;
+    const size = () => {
+      const el = coverRef.current;
+      if (!el) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const We = Math.min(vw * 0.74, 330, vh * 0.41);
+      const Wc = Math.min(vw * 0.88, 400, vh * 0.495);
+      el.style.setProperty("--We", `${We.toFixed(1)}px`);
+      el.style.setProperty("--Wc", `${Wc.toFixed(1)}px`);
+      el.style.setProperty("--k", ((We * 0.8) / Wc).toFixed(4));
+    };
+    size();
+    window.addEventListener("resize", size);
+    return () => window.removeEventListener("resize", size);
+  }, [pc]);
 
   const later = (ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -77,7 +100,6 @@ export default function Cover() {
       setPhase("letter");
       audio.sfx("chime");
       fx.burst(window.innerWidth / 2, window.innerHeight * 0.4, "gold", 0.8);
-      if (!scene) later(300, enter);
     });
   };
 
@@ -109,7 +131,7 @@ export default function Cover() {
     const dy = d.y - e.clientY;
     if (Math.abs(dy) > 6) d.moved = true;
     const p = Math.max(0, Math.min(1, dy / 120));
-    e.currentTarget.style.setProperty("--pull", p.toFixed(3));
+    coverRef.current?.style.setProperty("--pull", p.toFixed(3));
     if (p >= 1) onUp(e);
   };
   const onUp = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -118,9 +140,9 @@ export default function Cover() {
     drag.current = null;
     const el = e.currentTarget;
     el.classList.remove("is-drag");
-    const p = parseFloat(el.style.getPropertyValue("--pull") || "0");
+    const p = parseFloat(coverRef.current?.style.getPropertyValue("--pull") || "0");
     if (!d.moved || p > 0.4) open();
-    else el.style.setProperty("--pull", "0");
+    else coverRef.current?.style.setProperty("--pull", "0");
   };
 
   if (phase === "done") return null;
@@ -128,16 +150,16 @@ export default function Cover() {
   const initial = invitation.firstName.charAt(0);
 
   return (
-    <div className={`cover cover--${phase}`} role="dialog" aria-label="Your invitation">
+    <div ref={coverRef} className={`cover cover--${phase}${pc ? " cover--pc" : ""}`} style={pc ? ({ "--card": `url(${cardArt})` } as React.CSSProperties) : undefined} role="dialog" aria-label="Your invitation">
       <div className="cover__bg" />
 
-      <div className="scene" onClick={scene ? undefined : open}>
+      <div className="scene" onClick={pc ? undefined : open}>
         <p className="cover__kicker">{invitation.coverText}</p>
 
-        {scene && (
+        {pc && (
           <button
             ref={sealRef}
-            className="cscene"
+            className="pcv"
             onPointerDown={onDown}
             onPointerMove={onMove}
             onPointerUp={onUp}
@@ -145,17 +167,12 @@ export default function Cover() {
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && open()}
             aria-label="Pull the card out to open the invitation"
           >
-            <span className="cs">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="cs__b" src={scene} alt="" decoding="async" fetchPriority="high" draggable={false} />
-              <i className="cs__fill" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="cs__a" src={scene} alt="" decoding="async" draggable={false} />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="pcv__img" src={envArt} alt="" decoding="async" fetchPriority="high" draggable={false} />
           </button>
         )}
 
-        <div className="env" hidden={!!scene}>
+        <div className="env" hidden={pc}>
           <div className="env__back" />
 
           <div className="env__letter">
@@ -184,22 +201,21 @@ export default function Cover() {
             <div className="env__flap-back" />
           </div>
 
-          <button ref={scene ? undefined : sealRef} className="seal" onClick={open} aria-label="Break the seal to open the invitation">
+          <button ref={pc ? undefined : sealRef} className="seal" onClick={open} aria-label="Break the seal to open the invitation">
             <span className="seal__half seal__half--l">{initial}</span>
             <span className="seal__half seal__half--r">{initial}</span>
           </button>
         </div>
 
         <p className="cover__hint">
-          <span>{scene ? "Pull the card up" : "Tap the seal to open"}</span>
-          <small>{scene ? "or just tap · best with sound on" : "Best with sound on"}</small>
+          <span>{pc ? "Pull the card up" : "Tap the seal to open"}</span>
+          <small>{pc ? "or just tap · best with sound on" : "Best with sound on"}</small>
         </p>
       </div>
 
-      {scene && (
-        <div className="ltr" aria-hidden={phase !== "letter"}>
-          <div className="ltr__card">
-            <i className="ltr__flora" style={{ backgroundImage: `url(${scene})` }} />
+      <div className="ltr" aria-hidden={phase !== "letter"}>
+        <div className="ltr__card">
+          <div className="ltr__txt">
             <p className="ltr__eyebrow">{guest ? `Dear ${guest},` : "You are invited to celebrate"}</p>
             <h2 className="ltr__name">{invitation.firstName}</h2>
             <p className="ltr__line">
@@ -213,11 +229,11 @@ export default function Cover() {
               {time(startDate)} · {invitation.venue.name}
             </p>
           </div>
-          <button className="ltr__cta" onClick={enter} tabIndex={phase === "letter" ? 0 : -1}>
-            <span>Open invitation</span>
-          </button>
         </div>
-      )}
+        <button className="ltr__cta" onClick={enter} tabIndex={phase === "letter" ? 0 : -1}>
+          <span>Open invitation</span>
+        </button>
+      </div>
     </div>
   );
 }

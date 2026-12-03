@@ -40,7 +40,7 @@ export default function Panel({
   const [vis, setVis] = useState(false);
   const phase = usePhase();
   const art = useArt();
-  const bg = (id && art[`panel-${id}`]) || art.panel;
+  const bg = (id && art[`panel-${id}`]) || (id === "top" ? art.panel : art["section-bg"] || art.panel);
   const on = shown && (!live || phase === "live");
 
   useEffect(() => {

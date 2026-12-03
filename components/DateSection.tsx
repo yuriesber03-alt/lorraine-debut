@@ -10,6 +10,7 @@ import { endDate, longDate, startDate, time, weekday } from "@/lib/format";
 
 export default function DateSection() {
   return (
+    <>
     <Panel id="date" tone="rose" rouge clusters={["tr", "bl"]} butterflies={1}>
       <Frame>
         <p className="eyebrow">A Special Day</p>
@@ -21,12 +22,18 @@ export default function DateSection() {
         <p className="date-sub">
           {weekday(startDate)} <span className="dot">•</span> {time(startDate)} to {time(endDate)}
         </p>
-        <div className="divider" />
+      </Frame>
+    </Panel>
+
+    <Panel id="countdown" tone="rose" rouge clusters={["tl", "br"]} butterflies={1}>
+      <Frame>
+        <p className="eyebrow">Counting down</p>
         <Countdown start={invitation.event.start} end={invitation.event.end} />
         <p className="eyebrow mt">We can&apos;t wait to celebrate with you!</p>
         <AddToCalendar />
         <MusicPlayer />
       </Frame>
     </Panel>
+    </>
   );
 }
