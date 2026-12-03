@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Great_Vibes, Montserrat } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Montserrat, Pinyon_Script } from "next/font/google";
 import { invitation } from "@/config/invitation";
 import "./globals.css";
 import "./sections.css";
 import "./royal.css";
 
-const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
+const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const sans = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-sans", display: "swap" });
 
