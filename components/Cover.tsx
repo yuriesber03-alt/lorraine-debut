@@ -20,9 +20,10 @@ export default function Cover() {
   const audio = useAudio();
   const fx = useFx();
   const art = useArt();
-  const envArt = art.envelope;
+  const envBack = art["envelope-back"];
+  const envFront = art["envelope-front"];
   const cardArt = art.card;
-  const pc = !!(envArt && cardArt);
+  const pc = !!(envBack && envFront && cardArt);
   const coverRef = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
   const sealRef = useRef<HTMLButtonElement>(null);
@@ -47,11 +48,11 @@ export default function Cover() {
       if (!el) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const We = Math.min(vw * 0.74, 330, vh * 0.41);
+      const We = Math.min(vw * 0.74, 330, vh * 0.36);
       const Wc = Math.min(vw * 0.88, 400, vh * 0.495);
       el.style.setProperty("--We", `${We.toFixed(1)}px`);
       el.style.setProperty("--Wc", `${Wc.toFixed(1)}px`);
-      el.style.setProperty("--k", ((We * 0.8) / Wc).toFixed(4));
+      el.style.setProperty("--k", ((We * 0.66) / Wc).toFixed(4));
     };
     size();
     window.addEventListener("resize", size);
@@ -153,10 +154,10 @@ export default function Cover() {
     <div ref={coverRef} className={`cover cover--${phase}${pc ? " cover--pc" : ""}`} style={pc ? ({ "--card": `url(${cardArt})` } as React.CSSProperties) : undefined} role="dialog" aria-label="Your invitation">
       <div className="cover__bg" />
 
-      <div className="scene" onClick={pc ? undefined : open}>
-        <p className="cover__kicker">{invitation.coverText}</p>
-
-        {pc && (
+      {pc && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="pcb" src={envBack} alt="" decoding="async" draggable={false} />
           <button
             ref={sealRef}
             className="pcv"
@@ -168,9 +169,13 @@ export default function Cover() {
             aria-label="Pull the card out to open the invitation"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="pcv__img" src={envArt} alt="" decoding="async" fetchPriority="high" draggable={false} />
+            <img className="pcv__img" src={envFront} alt="" decoding="async" fetchPriority="high" draggable={false} />
           </button>
-        )}
+        </>
+      )}
+
+      <div className="scene" onClick={pc ? undefined : open}>
+        <p className="cover__kicker">{invitation.coverText}</p>
 
         <div className="env" hidden={pc}>
           <div className="env__back" />
