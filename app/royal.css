@@ -1704,3 +1704,24 @@ body.locked { scroll-snap-type: none; }
 [id^="eighteens"][data-art="1"] .script-title { font-size: 1.9rem; }
 [id^="eighteens"][data-art="1"] .ecard__num { font-size: 1.5rem; }
 [id^="eighteens"][data-art="1"] .script-title { white-space: nowrap; font-size: 1.8rem; }
+
+/* =====================================================================
+   FRAME LOCK — each arch panel is exactly as tall as the painting is at its width,
+   and everything inside the arch is zoomed by --s (set in ScrollVars) so text and
+   frame always scale together. Tuned at 390x780, so it looks the same on every phone.
+   ===================================================================== */
+:root { --s: 1; }
+.panel[data-art="1"]:not(#top) {
+  height: max(100svh, calc(var(--W) / 0.558)) !important;
+  min-height: 0 !important;
+  padding-inline: 0 !important;
+  justify-items: center;
+}
+.panel[data-art="1"]:not(#top) .panel__body {
+  width: 218px;
+  max-width: none;
+  zoom: var(--s);
+}
+/* panel grid: keep the zoomed body centred (justify = horizontal in a grid) */
+.panel[data-art="1"]:not(#top) { justify-content: center !important; }
+[id^="eighteens"][data-art="1"] .script-title { font-size: 1.62rem; }
