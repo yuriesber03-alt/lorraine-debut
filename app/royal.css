@@ -1725,3 +1725,6 @@ body.locked { scroll-snap-type: none; }
 /* panel grid: keep the zoomed body centred (justify = horizontal in a grid) */
 .panel[data-art="1"]:not(#top) { justify-content: center !important; }
 [id^="eighteens"][data-art="1"] .script-title { font-size: 1.62rem; }
+/* program: pull the list up so the last line clears the frame bottom */
+#program[data-art="1"] { padding-top: calc(var(--iwp) * 0.435); }
+#program[data-art="1"] .tl { gap: .32rem; margin-top: .35rem; }
