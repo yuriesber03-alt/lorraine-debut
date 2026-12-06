@@ -51,6 +51,9 @@ export default function SaveTheDate({ photo }: { photo?: string }) {
             <span className="gold-text">{yy}</span>
           </div>
           <div className="divider" />
+          <p className="finale__confirm">
+            Please confirm your attendance by <b className="gold-text">{invitation.rsvp.deadline.replace(/, \d{4}$/, "")}</b>.
+          </p>
           <p className="eyebrow">Thank you for being part of my special day.</p>
           <p className="finale__sign">See you there, {invitation.firstName}</p>
           <button className="link" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>

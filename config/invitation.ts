@@ -192,7 +192,7 @@ export const invitation: InvitationConfig = {
   },
 
   rsvp: {
-    deadline: "December 7, 2026", // TODO
+    deadline: "December 10, 2026",
     url: "https://forms.gle/your-form-id", // TODO
   },
 

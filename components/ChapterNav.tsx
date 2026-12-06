@@ -15,7 +15,6 @@ const CHAPTERS = [
   { id: "gifts", label: "Gifts" },
   { id: "eighteens", label: "The 18s" },
   { id: "wish", label: "Wish" },
-  { id: "rsvp", label: "RSVP" },
   { id: "save", label: "Finale" },
 ];
 

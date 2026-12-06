@@ -14,7 +14,6 @@ import Venue from "@/components/Venue";
 import Details from "@/components/Details";
 import Eighteens from "@/components/Eighteens";
 import Wish from "@/components/Wish";
-import Rsvp from "@/components/Rsvp";
 import SaveTheDate from "@/components/SaveTheDate";
 import MusicToggle from "@/components/MusicToggle";
 import ImageZoom from "@/components/ImageZoom";
@@ -50,7 +49,6 @@ export default function Page() {
           <Details />
           <Eighteens />
           <Wish />
-          <Rsvp />
           <SaveTheDate photo={photos.finale} />
         </main>
         <footer className="footer">{invitation.footer}</footer>
