@@ -86,7 +86,7 @@ export const invitation: InvitationConfig = {
     { time: "4:15 PM", title: "Special Surprise Unveiled" },
     { time: "4:30 PM", title: "The Traditions of Eighteen" },
     { time: "6:00 PM", title: "Dinner with Entertainment" },
-    { time: "7:00 PM", title: "Messages" },
+    { time: "7:00 PM", title: "Closing Messages" },
   ],
 
   gallery: [],
@@ -94,7 +94,7 @@ export const invitation: InvitationConfig = {
   dressCode: {
     guests:
       "Semi-formal attire in blush pink, black, or gold. Polished and elegant, please.",
-    roses: "Black suit or tuxedo, long sleeves, with a blush pink or gold accent.",
+    roses: "Black suit or long sleeves with a touch of blush pink or an accent of gold.",
     girls: "Blush pink or gold semi-formal dress.",
   },
 
