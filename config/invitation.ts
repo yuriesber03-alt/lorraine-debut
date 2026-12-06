@@ -78,35 +78,15 @@ export const invitation: InvitationConfig = {
     signature: "Stacey",
   },
 
-  // TODO: confirm the real program and times
   program: [
-    {
-      time: "3:00 PM",
-      title: "Guest arrival",
-      note: "Registration and welcome drinks",
-    },
-    {
-      time: "3:30 PM",
-      title: "Grand entrance",
-      note: "The celebrant makes her entrance",
-    },
-    { time: "4:00 PM", title: "Dinner", note: "Good food, better company" },
-    {
-      time: "5:00 PM",
-      title: "18 Roses",
-      note: "Dances with the special men in her life",
-    },
-    {
-      time: "6:00 PM",
-      title: "18 Candles",
-      note: "Messages and wishes from loved ones",
-    },
-    { time: "7:00 PM", title: "Cake & toast", note: "Make a wish with us" },
-    {
-      time: "7:30 PM",
-      title: "Party time",
-      note: "Photos, games and the dance floor",
-    },
+    { time: "3:00 PM", title: "Guest Arrival" },
+    { time: "3:15 PM", title: "Grazing and Mingling" },
+    { time: "3:45 PM", title: "Games" },
+    { time: "4:00 PM", title: "Grand Entrance" },
+    { time: "4:15 PM", title: "Special Surprise Unveiled" },
+    { time: "4:30 PM", title: "The Traditions of Eighteen" },
+    { time: "6:00 PM", title: "Dinner with Entertainment" },
+    { time: "7:00 PM", title: "Messages" },
   ],
 
   gallery: [],
@@ -114,7 +94,7 @@ export const invitation: InvitationConfig = {
   dressCode: {
     guests:
       "Semi-formal attire in blush pink, black, or gold. Polished and elegant, please.",
-    roses: "Black suit or tuxedo, with a blush pink or gold accent.",
+    roses: "Black suit or tuxedo, long sleeves, with a blush pink or gold accent.",
     girls: "Blush pink or gold semi-formal dress.",
   },
 
@@ -129,15 +109,6 @@ export const invitation: InvitationConfig = {
   giftIdeas: ["Bag, Faith Inspired Gifts", "Dress, Story Books", "Shoes, Jewelries", "Beauty and Glow Collection"],
 
   eighteens: [
-    {
-      title: "Candles",
-      subtitle: "Wishes",
-      people: [
-        { name: "Guest One" },
-        { name: "Guest Two" },
-        { name: "Guest Three", role: "Mother" },
-      ], // TODO: send the 18 Candles names
-    },
     {
       title: "Treasures",
       subtitle: "Gifts",
@@ -171,7 +142,7 @@ export const invitation: InvitationConfig = {
         { name: "Marc Yuri Esber" },
         { name: "John Michael Sibug" },
         { name: "Echo Angelo Miranda" },
-        { name: "Sean Labong" },
+        { name: "Sean Andrei Labong" },
         { name: "Franzis Emiel Canlas" },
         { name: "Jhian Jeremy Cayanan" },
         { name: "Donewell BJ Chan" },

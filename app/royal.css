@@ -1680,3 +1680,27 @@ body.locked { scroll-snap-type: none; }
 .gifts__list li { font-family: var(--serif); font-size: 1.08rem; line-height: 1.2; color: #5a382e; padding: .32rem 0; border-bottom: 1px dashed rgba(185, 141, 51, .4); }
 .gifts__list li:last-child { border-bottom: 0; }
 #gifts[data-art="1"] .gifts__thanks { font-size: 1.55rem; margin-top: .5rem; }
+
+/* ===== note: keep the signature inside the arch ===== */
+#note[data-art="1"] { padding-top: calc(var(--iwp) * 0.4); padding-bottom: calc(var(--iwp) * 0.3); }
+#note[data-art="1"] .note__body { font-size: 1.02rem; line-height: 1.38; gap: .5rem; }
+#note[data-art="1"] .note__sign { font-size: 2.2rem; margin-top: .3rem; line-height: 1; }
+#note[data-art="1"] .script-title { margin-bottom: .3rem; }
+
+/* ===== program: 8 rows ===== */
+#program[data-art="1"] .tl { gap: .38rem; margin-top: .5rem; }
+#program[data-art="1"] .tl__item h3 { font-size: 1rem; line-height: 1.15; }
+#program[data-art="1"] .tl__time { font-size: .58rem; }
+
+/* ===== letter text: bigger, readable ===== */
+.cover--pc .ltr__eyebrow { font-size: 2.9cqw; letter-spacing: 0.12em; color: #7a463d; }
+.cover--pc .ltr__line { font-size: 5.8cqw; }
+.cover--pc .ltr__line span { font-size: 3cqw; color: #7a463d; }
+.cover--pc .ltr__date { font-size: 4.9cqw; color: #4a2c24; }
+.cover--pc .ltr__meta { font-size: 2.8cqw; letter-spacing: 0.06em; color: #7a463d; }
+[id^="eighteens"][data-art="1"], #note[data-art="1"] { justify-content: flex-start; }
+#note[data-art="1"] { padding-top: calc(var(--iwp) * 0.46); }
+[id^="eighteens"][data-art="1"] { padding-top: calc(var(--iwp) * 0.475); }
+[id^="eighteens"][data-art="1"] .script-title { font-size: 1.9rem; }
+[id^="eighteens"][data-art="1"] .ecard__num { font-size: 1.5rem; }
+[id^="eighteens"][data-art="1"] .script-title { white-space: nowrap; font-size: 1.8rem; }
