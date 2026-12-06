@@ -1,6 +1,7 @@
 import Panel from "./Panel";
 import PhotoSlot from "./PhotoSlot";
 import Letters from "./Letters";
+import GalleryNav from "./GalleryNav";
 import { invitation } from "@/config/invitation";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -16,12 +17,11 @@ export default function Gallery({ photos }: { photos: string[] }) {
         <h2 className="script-title">
           <Letters text="Moments" />
         </h2>
-        <div className="gal__track" tabIndex={0} aria-label="Photo gallery">
+        <GalleryNav count={items.length}>
           {items.map((src, i) => (
             <PhotoSlot key={src ?? i} src={src} name={`gallery-${i + 1}`} alt={`${invitation.firstName}, moment ${i + 1}`} shape="arch" className="gal__item" sizes="(max-width: 640px) 64vw, 280px" />
           ))}
-        </div>
-        <p className="muted gal__hint">Swipe →</p>
+        </GalleryNav>
       </div>
     </Panel>
   );

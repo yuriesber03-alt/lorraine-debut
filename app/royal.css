@@ -1732,3 +1732,24 @@ body.locked { scroll-snap-type: none; }
 /* finale: confirm-by line (replaces the RSVP page) */
 #save[data-art="1"] .finale__confirm { font-size: 0.82rem; line-height: 1.3; color: var(--ink-dim); margin: 0 0 .5rem; text-wrap: balance; }
 #save[data-art="1"] .finale__confirm b { font-weight: 600; }
+
+/* gallery: big arrows + dots so it is obvious there are more photos */
+.gal__stage { position: relative; }
+.gal__arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%; padding: 0;
+  display: grid; place-items: center; cursor: pointer;
+  font: 400 34px/1 var(--serif, serif); color: #fff;
+  background: linear-gradient(145deg, #c98467, #a65f48);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(120, 60, 40, 0.45);
+  -webkit-tap-highlight-color: transparent;
+}
+.gal__arrow--l { left: -8px; }
+.gal__arrow--r { right: -8px; }
+.gal__wrap[data-moved="0"] .gal__arrow--r { animation: galnudge 1.3s ease-in-out infinite; }
+@keyframes galnudge { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(7px); } }
+.gal__dots { display: flex; justify-content: center; gap: 7px; margin: 0.15rem 0 0; }
+.gal__dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(166, 95, 72, 0.45); transition: background 0.3s, transform 0.3s; }
+.gal__dots i[data-on="1"] { background: #a65f48; transform: scale(1.3); }
+@media (prefers-reduced-motion: reduce) { .gal__wrap[data-moved="0"] .gal__arrow--r { animation: none; } }
