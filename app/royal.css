@@ -1403,11 +1403,11 @@ body.locked { scroll-snap-type: none; }
    every other scene uses the arch frame (section-bg.jpg)
    ===================================================================== */
 .panel#top[data-art="1"] {
-  --iw: max(var(--W), calc(100svh * 0.558));
+  --iw: max(var(--W), calc(100lvh * 0.558));
   /* keep the ring centred when the picture is wider than the screen, but never leave an empty edge */
   --x0: min(0px, max(calc(var(--W) - var(--iw)), calc(var(--W) / 2 - 0.657 * var(--iw))));
   padding: 0;
-  min-height: 100svh;
+  min-height: 100lvh;
 }
 .panel#top[data-art="1"] .panel__bg {
   background: var(--bg-art) var(--x0) 0 / var(--iw) auto no-repeat, #f3c9bd;
@@ -1464,7 +1464,7 @@ body.locked { scroll-snap-type: none; }
 #details[data-art="1"] .swatches i { width: 30px; height: 30px; box-shadow: 0 0 0 3px var(--parch), 0 0 0 4px rgba(185, 141, 51, 0.7); }
 #details[data-art="1"] .swatches span { font-size: 0.55rem; }
 #details[data-art="1"] .eyebrow.mt { margin-top: 0.7rem; }
-.panel[data-art="1"]:not(#top) { --iwp: max(var(--W), calc(100svh * 0.558)); }
+.panel[data-art="1"]:not(#top) { --iwp: max(var(--W), calc(100lvh * 0.558)); }
 #date[data-art="1"], #countdown[data-art="1"] { padding-top: calc(var(--iwp) * 0.47); }
 #date[data-art="1"] .date-big { display: none; }
 #date[data-art="1"] .date-sub { margin-top: 0.6rem; font-size: 0.56rem; letter-spacing: 0.14em; line-height: 1.6; }
@@ -1712,7 +1712,7 @@ body.locked { scroll-snap-type: none; }
    ===================================================================== */
 :root { --s: 1; }
 .panel[data-art="1"]:not(#top) {
-  height: max(100svh, calc(var(--W) / 0.558)) !important;
+  height: max(100lvh, calc(var(--W) / 0.558)) !important;
   min-height: 0 !important;
   padding-inline: 0 !important;
   justify-items: center;

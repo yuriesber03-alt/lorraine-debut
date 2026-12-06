@@ -20,7 +20,7 @@ export default function ScrollVars() {
        The arch content is zoomed by this so text always stays inside the frame. */
     const probe = document.createElement("div");
     probe.setAttribute("aria-hidden", "true");
-    probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
+    probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none";
     document.body.appendChild(probe);
     const fit = () => {
       const w = Math.min(document.documentElement.clientWidth, 520);

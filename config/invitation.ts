@@ -165,7 +165,6 @@ export const invitation: InvitationConfig = {
       perFrame: 9,
       people: [
         { name: "Marjorie Duaqui" },
-        { name: "Marvin Sibug" },
         { name: "Susan Sison" },
         { name: "Elvira Esber" },
         { name: "Michael Anthony Esber" },
