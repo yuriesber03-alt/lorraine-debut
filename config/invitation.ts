@@ -93,7 +93,7 @@ export const invitation: InvitationConfig = {
 
   dressCode: {
     guests:
-      "Semi-formal attire in blush pink, black, or gold. Polished and elegant, please.",
+      "Semi-formal attire in blush pink, black, or gold.",
     roses: "Black suit or long sleeves with a touch of blush pink or an accent of gold.",
     girls: "Blush pink or gold semi-formal dress.",
   },
@@ -156,7 +156,7 @@ export const invitation: InvitationConfig = {
         { name: "Dexter Domingo" },
         { name: "DV Big-Asan" },
         { name: "Kerbee Duaqui" },
-        { name: "Mr. Fernando Sibug" },
+        { name: "Fernando Sibug" },
       ],
     },
     {
@@ -181,6 +181,7 @@ export const invitation: InvitationConfig = {
         { name: "Joy Tugade" },
         { name: "Juliet Villanueva" },
         { name: "Goldie Jane David" },
+        { name: "Marites Sibug" },
       ],
     },
   ],
