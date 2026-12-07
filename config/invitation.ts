@@ -124,7 +124,7 @@ export const invitation: InvitationConfig = {
         { name: "Jenny Santiago" },
         { name: "Joann Lee Jose" },
         { name: "Azcelle Espinosa" },
-        { name: "Sofia Terible" },
+        { name: "Sophia Mae Terible" },
         { name: "Faith Dela Cruz" },
         { name: "Lulubhele Pangilinan" },
         { name: "Georgina Mercado" },
