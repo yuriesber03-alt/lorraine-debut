@@ -172,7 +172,7 @@ export const invitation: InvitationConfig = {
         { name: "Jennie Chan" },
         { name: "Geraldine Maglalang" },
         { name: "Ma. Alondra Vargas" },
-        { name: "Pauline Navarro" },
+        { name: "Pauline Rose Navarro" },
         { name: "Flordeliza Carreon" },
         { name: "Loreli Vargas" },
         { name: "Girlie Labong" },
