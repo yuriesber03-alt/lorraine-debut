@@ -92,9 +92,9 @@ export const invitation: InvitationConfig = {
   gallery: [],
 
   dressCode: {
-    guests:
-      "Semi-formal attire in blush pink, black, or gold.",
-    roses: "Black suit or long sleeves with a touch of blush pink or an accent of gold.",
+    guests: "Semi-formal attire in blush pink, black, or gold.",
+    roses:
+      "Black suit or long sleeves with a touch of blush pink or an accent of gold.",
     girls: "Blush pink or gold semi-formal dress.",
   },
 
@@ -106,7 +106,12 @@ export const invitation: InvitationConfig = {
 
   gifts:
     "Your presence is the greatest gift. If you wish to give something, here are a few thoughts:",
-  giftIdeas: ["Bag, Faith Inspired Gifts", "Dress, Story Books", "Shoes, Jewelries", "Beauty and Glow Collection"],
+  giftIdeas: [
+    "Bag, Faith Inspired Gifts",
+    "Dress, Story Books",
+    "Shoes, Jewelries",
+    "Beauty and Glow Collection",
+  ],
 
   eighteens: [
     {
@@ -129,7 +134,7 @@ export const invitation: InvitationConfig = {
         { name: "Lulubhele Pangilinan" },
         { name: "Georgina Mercado" },
         { name: "Alysa Japon" },
-        { name: "Jelly Cayetano" },
+        { name: "Berenice Trinidad" },
         { name: "Janan Arceo" },
         { name: "Kelsey Pimentel" },
       ],
